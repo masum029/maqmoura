@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Maqmura - JSON Based E-commerce
 
-## Getting Started
+This project is a standard e-commerce website built with Next.js using a JSON file as the only data source.
 
-First, run the development server:
+## Implemented Scope
+
+- Two pages:
+	- Home page (`/`)
+	- Product page (`/products`)
+- Home page features:
+	- Navigation menu
+	- Full-screen slider
+	- Section-wise product blocks (Featured, New Arrivals, Best Sellers)
+	- Promo banner with end date/countdown handling
+	- Festival/campaign banner
+- Product page features:
+	- Category-wise, sub-category-wise, and brand-wise product presentation
+	- Filtering by category, sub-category, and brand
+- Pricing features:
+	- Percentage discount support
+	- Fixed discount support
+	- Original and discounted price display
+
+## Data Source
+
+All editable data is in:
+
+- `data/data.json`
+
+This includes:
+
+- `products`
+- `categories` and `subCategories`
+- `brands`
+- `slider`
+- `banners` (promo + festival)
+- `homeSections`
+- `discount` configuration inside each product
+
+If you update values in `data/data.json`, the UI reflects those changes automatically.
+
+## Run Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Build and Validation
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run lint
+npm run build
+```
